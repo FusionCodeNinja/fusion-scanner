@@ -1,0 +1,6 @@
+/target
+/target-ship
+/engines
+/shots
+*.yar
+__pycache__/

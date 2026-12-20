@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Scanner</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="side" aria-label="Sections">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path class="logo-a" d="M16 2 4 6v9c0 7.5 5 12.6 12 15 7-2.4 12-7.5 12-15V6z"/><path class="logo-b" d="M10 15.5l4.2 4.2L22.5 11" fill="none" stroke-width="3"/></svg>
+      <h1>Fusion<b>Scanner</b></h1>
+    </div>
+    <div class="nav" id="nav">
+      <button type="button" class="nav-b" data-page="scan">Scan</button>
+      <button type="button" class="nav-b" data-page="history">History</button>
+      <button type="button" class="nav-b" data-page="quarantine">Quarantine <span class="count" id="qCount" hidden></span></button>
+      <button type="button" class="nav-b" data-page="engines">Engines <span class="count warn" id="eCount" aria-label="Needs attention" hidden>!</span></button>
+      <button type="button" class="nav-b" data-page="settings">Settings</button>
+    </div>
+    <div class="side-foot">
+      <button type="button" class="btn" id="lookBtn" title="Themes, colours, text size">Colours</button>
+      <span class="muted small" id="ver"></span>
+    </div>
+  </nav>
+
+  <main class="main" id="main" tabindex="-1">
+    <!-- Scan -->
+    <section class="page" id="p-scan">
+      <div class="idle" id="scanIdle">
+        <div class="dropbox" id="dropbox">
+          <h2>Drop files or folders here</h2>
+          <p class="muted">Every file is checked by each engine that is switched on. Scanning changes nothing, and Fusion Scanner never uploads your files.</p>
+          <div class="row center">
+            <button type="button" class="btn primary" id="pickFiles">Choose files</button>
+            <button type="button" class="btn primary" id="pickFolder">Choose a folder</button>
+          </div>
+          <div class="row center" id="places"></div>
+        </div>
+        <div class="engines-strip" id="strip"></div>
+      </div>
+
+      <div class="running" id="scanRun" hidden>
+        <div class="run-head">
+          <h2 id="runTitle">Scanning</h2>
+          <button type="button" class="btn" id="stopBtn">Stop</button>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Scan progress" id="bar"><i id="barFill"></i></div>
+        <div class="run-line"><span id="runCount"></span><span id="runFound"></span></div>
+        <p class="mono small muted cut" id="runFile"></p>
+        <div class="engines-strip" id="runStrip"></div>
+        <div class="list" id="liveList"></div>
+        <p class="muted small" id="liveMore"></p>
+      </div>
+
+      <div class="result" id="scanDone" hidden>
+        <div class="banner" id="banner">
+          <div>
+            <h2 id="banTitle"></h2>
+            <p id="banText"></p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn danger" id="quarAll" hidden>Quarantine all threats</button>
+            <button type="button" class="btn" id="againBtn">Scan again</button>
+            <button type="button" class="btn primary" id="newBtn">Scan something else</button>
+          </div>
+        </div>
+        <div class="engines-strip" id="doneStrip"></div>
+        <div class="filter row" id="filters" hidden></div>
+        <div class="list" id="doneList"></div>
+        <p class="muted small" id="doneNote"></p>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="page" id="p-history" hidden>
+      <div class="page-head"><h2>History</h2><button type="button" class="btn" id="histClear">Clear history</button></div>
+      <p class="muted">The last 100 scans on this PC. Files that came back clean aren't kept, only what was found.</p>
+      <div class="list" id="histList"></div>
+    </section>
+
+    <!-- Quarantine -->
+    <section class="page" id="p-quarantine" hidden>
+      <div class="page-head"><h2>Quarantine</h2><button type="button" class="btn" id="quarFolder">Open the folder</button></div>
+      <p class="muted">Files locked away here are scrambled so they can't run or be opened by mistake. Put one back only if you are sure it is safe.</p>
+      <div class="list" id="quarList"></div>
+    </section>
+
+    <!-- Engines -->
+    <section class="page" id="p-engines" hidden>
+      <div class="page-head">
+        <h2>Engines</h2>
+        <div class="row">
+          <button type="button" class="btn" id="importBtn" title="For a PC with no internet: bring virus database files (.cvd, .cld) or rule files (.yar) from another PC">Import database files</button>
+          <button type="button" class="btn primary" id="updateAll">Update everything</button>
+        </div>
+      </div>
+      <p class="muted">A scanner is only as good as its database. Updating downloads the newest virus definitions; it sends nothing about your files.</p>
+      <div class="cards" id="engineCards"></div>
+      <h3 class="sub">Update log</h3>
+      <pre class="log" id="updLog" tabindex="0" aria-label="Update log">Nothing has been updated since the app was opened.</pre>
+    </section>
+
+    <!-- Settings -->
+    <section class="page" id="p-settings" hidden>
+      <div class="page-head"><h2>Settings</h2><button type="button" class="btn" id="dataFolder">Open the app's data folder</button></div>
+      <div class="settings" id="settings"></div>
+      <h3 class="sub">About</h3>
+      <p class="muted" id="about"></p>
+    </section>
+  </main>
+</div>
+<div class="dropveil" id="dropveil" hidden><div>Drop to scan</div></div>
+<div id="toasts" aria-live="polite"></div>
+</body>
+</html>
