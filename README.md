@@ -15,7 +15,7 @@ YARA rules and its own checks, and shows what each one said in plain words.
 ![Price: free](https://img.shields.io/badge/price-free-3ddc84?style=flat-square)
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-8a8f98?style=flat-square)
 
-### [Download for Windows](../../releases/latest) &nbsp;·&nbsp; [How it was built](docs/HOW-IT-WAS-BUILT.md) &nbsp;·&nbsp; [Build it yourself](docs/BUILDING.md)
+### [Download for Windows](../../releases/latest) &nbsp;·&nbsp; [Watch the video](https://fusioncodeninja.github.io/fusion-scanner/) &nbsp;·&nbsp; [How it was built](docs/HOW-IT-WAS-BUILT.md) &nbsp;·&nbsp; [Build it yourself](docs/BUILDING.md)
 
 <br>
 
